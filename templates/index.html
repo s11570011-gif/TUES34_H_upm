@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2e">
+  <title>終極密碼大富翁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">🔐</span><span>密碼研究所<small>THE PASSWORD DOCK</small></span></a>
+      <div class="top-status"><span class="live-dot"></span> 雙人競賽模式 <span class="version">V1.0</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow">THE ULTIMATE NUMBER RACE</div><h1>終極密碼<span>大富翁</span></h1><p>猜得越接近，前進得越遠。誰能率先抵達第 30 格？</p></div>
+      <div class="hero-stats">
+        <div class="stat"><span>回合數</span><strong id="turn-count">0</strong></div>
+        <div class="stat"><span>遊戲時間</span><strong id="timer">00:00</strong></div>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-panel panel">
+        <div class="panel-heading"><div><span class="section-kicker">RACE TRACK</span><h2>競賽棋盤</h2></div><div class="finish-label">🏁 終點 · 30</div></div>
+        <div class="track-wrap"><div class="track" id="track" aria-label="雙人競賽棋盤"></div></div>
+        <div class="legend"><span><i class="legend-dot p1"></i>玩家 1</span><span><i class="legend-dot p2"></i>玩家 2</span><span class="legend-note">每格代表一個前進步數</span></div>
+        <div class="players-grid">
+          <article class="player-card player-one" id="player-card-0"><div class="player-top"><div class="avatar avatar-one">🚢</div><div><span class="player-label">PLAYER 01</span><h3>玩家 1</h3></div><span class="turn-pill" id="turn-pill-0">行動中</span></div><div class="position-line"><strong id="position-0">0</strong><span>/ 30 格</span></div><div class="progress"><i id="progress-0"></i></div></article>
+          <article class="player-card player-two" id="player-card-1"><div class="player-top"><div class="avatar avatar-two">⛵</div><div><span class="player-label">PLAYER 02</span><h3>玩家 2</h3></div><span class="turn-pill" id="turn-pill-1">等待中</span></div><div class="position-line"><strong id="position-1">0</strong><span>/ 30 格</span></div><div class="progress"><i id="progress-1"></i></div></article>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="control-panel panel">
+          <div class="panel-heading compact"><div><span class="section-kicker">SECRET CODE</span><h2>密碼挑戰</h2></div><div class="lock-icon">✦</div></div>
+          <div class="range-card"><span>目前密碼範圍</span><strong id="range">1 <i>—</i> 100</strong><div class="range-track"><i id="range-progress"></i></div></div>
+          <div class="active-player" id="active-player"><span class="active-indicator"></span><div><small>現在輪到</small><strong id="active-name">玩家 1</strong></div><span class="active-ship">🚢</span></div>
+          <form id="guess-form"><label for="guess-input">輸入你的猜測</label><div class="guess-row"><input id="guess-input" type="number" min="1" max="100" placeholder="1 – 100" autocomplete="off" required><button id="guess-button" type="submit" aria-label="送出猜測">猜！<span>→</span></button></div><p class="input-help" id="input-help">輸入範圍內的整數，按下猜測開始挑戰。</p></form>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"><span class="feedback-icon">💡</span><span>等待第一位玩家輸入數字！</span></div>
+          <div class="rules-mini"><div class="rules-title">移動規則 <span>距離越近，前進越多</span></div><div class="rule-chips"><span>差 0 <b>+5 格</b></span><span>差 1–5 <b>+4 格</b></span><span>差 6–10 <b>+3 格</b></span><span>差 11–20 <b>+2 格</b></span><span>差 21–35 <b>+1 格</b></span><span>差 36+ <b>不移動</b></span></div></div>
+          <button class="reset-button" id="reset-button" type="button">↻　重新開始</button>
+        </section>
+        <section class="history-panel panel"><div class="history-heading"><h2>📋 猜測紀錄</h2><span id="history-count">0 筆</span></div><div id="history-list" class="history-list"><div class="empty-history">還沒有猜測紀錄，開始第一回合吧！</div></div></section>
+      </aside>
+    </section>
+    <footer><span>🔒 密碼由系統隨機產生，答案不會公開</span><span>終極密碼大富翁 · V1.0</span></footer>
+  </main>
+  <div class="modal-backdrop hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title"><div class="win-modal"><div class="confetti">🎉 ✨ 🏆 ✨ 🎉</div><div class="win-crown">🏆</div><div class="section-kicker">MISSION COMPLETE</div><h2 id="win-title">恭喜獲勝！</h2><p id="win-message">你成功抵達終點！</p><div class="win-actions"><button id="play-again" type="button">再玩一局　↻</button><button id="close-modal" class="secondary-button" type="button">查看棋盤</button></div></div></div>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body></html>
